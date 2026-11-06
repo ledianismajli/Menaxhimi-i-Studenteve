@@ -59,7 +59,42 @@ void kollokfiumet()
 // Prezenca - Saranda Kermeni
 void prezenca()
 {
-    cout << "Pjesa Prezenca eshte ne zhvillim." << endl;
+    string emri[30];
+    int ligjerata[30];
+    int totali, n, nen75 = 0;
+    cout << "Sa studente ka grupi (1-30)? ";
+    cin >> n;
+    if (n < 1 || n > 30)
+    {
+        cout << "Numer i gabuar!" << endl;
+        return;
+    }
+    cout << "Sa ligjerata ka pasur gjithsej? ";
+    cin >> totali;
+    if (totali <= 0)
+    {
+        cout << "Numer i gabuar!" << endl;
+        return;
+    }
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Studenti " << i + 1 << " - emri dhe ligjeratat e ndjekura: ";
+        cin >> emri[i] >> ligjerata[i];
+    }
+    cout << "\nEmri\tLigjerata\tPerqindja" << endl;
+    for (int i = 0; i < n; i++)
+    {
+        double perqindja = ligjerata[i] * 100.0 / totali;
+        cout << emri[i] << "\t" << ligjerata[i] << "\t\t" << perqindja << "%";
+        if (perqindja < 75)
+        {
+            cout << "  <-- nen 75%";
+            nen75++;
+        }
+        cout << endl;
+    }
+    cout << "\nStudente nen 75%: " << nen75 << endl;
+
 }
 
 int main()
