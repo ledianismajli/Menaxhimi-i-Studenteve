@@ -1,0 +1,29 @@
+# Skedaret qe krijon kompajleri
+*.exe
+*.o
+*.obj
+*.out
+sistemi
+
+# Visual Studio
+.vs/
+Debug/
+Release/
+x64/
+*.sln
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+
+# VS Code, Code::Blocks, Dev-C++
+.vscode/
+bin/
+obj/
+*.cbp
+*.depend
+*.layout
+*.dev
+
+# Sistemi operativ
+Thumbs.db
+.DS_Store
