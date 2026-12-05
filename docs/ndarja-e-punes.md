@@ -1,79 +1,113 @@
-# Ndarja e punës
+# Detyrat e ekipit
 
-Projekti ndahet në katër module të pavarura. Secili student punon vetëm në skedarët e modulit të vet, prandaj branch-et nuk përplasen gjatë merge-it. Skedarët e përbashkët (`main.cpp`, `ndihmes.h`, `ndihmes.cpp`) ndryshohen vetëm me marrëveshje të ekipit, përmes një Pull Request-i të veçantë.
+Secili student e shkruan pjesën e vet si një funksion në `main.cpp`, rreth 30–40 rreshta, me gjërat e Bazave të Programimit: `cin`/`cout`, `if`, ciklet, vargjet dhe një funksion ndihmës.
 
-Rrjedha e punës për secilin modul:
-1. Punohet në branch-in e modulit (ekziston tashmë në GitHub).
-2. Gjatë punës bëhen të paktën 3–4 commit-e të qarta.
-3. Commit-et dërgohen rregullisht në GitHub me `git push`.
-4. Kur moduli është gati, hapet një Pull Request drejt `main` dhe caktohet rishikuesi.
-5. Code review → korrigjimet, nëse kërkohen → *Approve* → *Merge*.
-
----
+- Shkruani vetëm te funksioni juaj (dhe funksioni ndihmës mbi të), që të mos ketë konflikte gjatë merge-it.
+- Bëni një commit për secilën pikë të listës.
+- Në kod shkruani pa ë dhe ç (`e`, `c`).
 
 ## 1. Kollokfiumet — Ledian Ismajli
 
-- **Branch-i:** `feature/kollokfiumet`
-- **Skedarët:** `src/kollokfiumet.h`, `src/kollokfiumet.cpp`
-- **Code review:** Ariton Dragaj
+Funksioni `kollokfiumet()` · branch-i `feature/kollokfiumet` · code review: Ariton Dragaj
 
-Funksionalitetet:
-- [ ] shtimi i studentit me pikët e K1 dhe K2 (K2 mund të mos jetë dhënë ende)
-- [ ] tabela e rezultateve: K1, K2, totali dhe gjendja (kaloi me notë / provim final / në pritje)
-- [ ] nota 5–10 sipas pikëve: 0–50 → 5, 51–60 → 6, 61–70 → 7, 71–80 → 8, 81–90 → 9, 91–100 → 10
-- [ ] kërkimi i studentit sipas emrit dhe ndryshimi i pikëve
-- [ ] statistikat e grupit: mesataret, sa kaluan, pikët më të larta, grafiku i notave me yje
-- [ ] kalkulatori "Sa pikë më duhen në K2?" për secilën notë
-- [ ] të dhëna shembull për provë të shpejtë
+- [ ] leximi i numrit të studentëve (1–30) dhe, për secilin, i emrit dhe i pikëve në K1 e K2 (vargje)
+- [ ] totali K1 + K2 dhe nota me funksionin `notaKollokfiumit`: 0–50 → 5, 51–60 → 6, 61–70 → 7, 71–80 → 8, 81–90 → 9, 91–100 → 10
+- [ ] tabela e rezultateve
+- [ ] mesatarja e grupit dhe sa studentë kaluan (nota 6 ose më e lartë)
 
-Rregullat që përdor programi: secili kollokfium ka 50 pikë; kollokfiumi kalohet me të paktën 25 pikë; nota del nga shuma K1 + K2 (0–100). Kush nuk e kalon njërin kollokfium, ose ka 50 pikë e më pak, shkon në provimin final.
+```text
+Sa studente ka grupi (1-30)? 3
+Studenti 1 - emri, K1 dhe K2: Arta 46.5 48
+Studenti 2 - emri, K1 dhe K2: Blerim 31 35.5
+Studenti 3 - emri, K1 dhe K2: Dafina 22 20
+
+Emri    K1      K2      Totali  Nota
+Arta    46.5    48      94.5    10
+Blerim  31      35.5    66.5    7
+Dafina  22      20      42      5
+
+Mesatarja: 67.6667 pike
+Kaluan: 2 nga 3 studente
+```
 
 ## 2. Studentët — Ariton Dragaj
 
-- **Branch-i:** `feature/studentet`
-- **Skedarët:** `src/studentet.h`, `src/studentet.cpp`
-- **Code review:** Lina Ahmeti
+Funksioni `studentet()` · branch-i `feature/studentet` · code review: Lina Ahmeti
 
-Funksionalitetet:
-- [ ] shtimi i studentit: ID (numri i regjistrimit), emri, mbiemri, drejtimi, viti i studimeve
-- [ ] `enum` për drejtimin e studimeve (p.sh. Kompjuterike, Elektronike, Telekomunikacion, Elektroenergjetike, Automatike)
-- [ ] lista e studentëve në tabelë
-- [ ] kërkimi i studentit sipas ID-së
-- [ ] fshirja e studentit (elementet pas tij zhvendosen një vend majtas në vargje)
-- [ ] renditja sipas mbiemrit (Bubble Sort)
+- [ ] leximi i numrit të studentëve (1–30) dhe, për secilin, i ID-së, emrit dhe drejtimit (vargje)
+- [ ] tabela e studentëve
+- [ ] kërkimi sipas ID-së; nëse nuk gjendet: "Studenti nuk u gjet."
+- [ ] sa studentë ka secili drejtim, me funksionin `numeroSipasDrejtimit`
+
+Drejtimet: Inxhinieri Kompjuterike dhe Softuerike (IKS), Teknologji e Informacionit dhe Komunikimit (TIK), Elektronikë, Automatikë dhe Robotikë (EAR), Elektroenergjetikë (EN). Në program shkruhet vetëm shkurtesa.
+
+```text
+Sa studente ka grupi (1-30)? 4
+Studenti 1 - ID, emri dhe drejtimi: 101 Arta IKS
+Studenti 2 - ID, emri dhe drejtimi: 102 Blerim TIK
+Studenti 3 - ID, emri dhe drejtimi: 103 Dafina IKS
+Studenti 4 - ID, emri dhe drejtimi: 104 Gent EN
+
+ID      Emri    Drejtimi
+101     Arta    IKS
+102     Blerim  TIK
+103     Dafina  IKS
+104     Gent    EN
+
+ID e studentit qe kerkoni: 103
+U gjet: Dafina, drejtimi IKS
+
+IKS: 2
+TIK: 1
+EAR: 0
+EN: 1
+```
 
 ## 3. Lëndët — Lina Ahmeti
 
-- **Branch-i:** `feature/lendet`
-- **Skedarët:** `src/lendet.h`, `src/lendet.cpp`
-- **Code review:** Saranda Kermeni
+Funksioni `lendet()` · branch-i `feature/lendet` · code review: Saranda Kermeni
 
-Funksionalitetet:
-- [ ] shtimi i lëndës: emri, kreditet ECTS, semestri, profesori
-- [ ] lista e të gjitha lëndëve dhe lista sipas semestrit
-- [ ] totali i ECTS-ve për semestër dhe gjithsej
-- [ ] kërkimi i lëndës sipas emrit
+- [ ] leximi i numrit të lëndëve (1–10) dhe, për secilën, i emrit (një fjalë) dhe i krediteve ECTS (vargje)
+- [ ] tabela e lëndëve
+- [ ] totali i ECTS-ve me funksionin `totaliECTS`
 - [ ] lënda me më shumë ECTS
-- [ ] të dhëna shembull: lëndët e semestrit të parë (Bazat e Inxhinierisë Elektrike, Algjebër Lineare me Kalkulus 1, Bazat e Programimit, Fizikë Inxhinierike, Shkathtësi Komunikuese, Veglat Bazë Softuerike)
+
+```text
+Sa lende ka semestri (1-10)? 4
+Lenda 1 - emri dhe ECTS: Programimi 6
+Lenda 2 - emri dhe ECTS: Fizika 5
+Lenda 3 - emri dhe ECTS: VBS 4
+Lenda 4 - emri dhe ECTS: Algjebra 7
+
+Nr      ECTS    Lenda
+1       6       Programimi
+2       5       Fizika
+3       4       VBS
+4       7       Algjebra
+
+Totali: 22 ECTS
+Me shume ECTS ka: Algjebra (7)
+```
 
 ## 4. Prezenca — Saranda Kermeni
 
-- **Branch-i:** `feature/prezenca`
-- **Skedarët:** `src/prezenca.h`, `src/prezenca.cpp`
-- **Code review:** Ledian Ismajli
+Funksioni `prezenca()` · branch-i `feature/prezenca` · code review: Ledian Ismajli
 
-Funksionalitetet:
-- [ ] regjistrimi i studentëve të grupit (emri dhe mbiemri)
-- [ ] shënimi i prezencës për një javë: 1 = prezent, 0 = mungon (varg dydimensional `prezenca[studenti][java]`, 15 javë)
-- [ ] tabela e prezencës me P / M për secilën javë
-- [ ] përqindja e prezencës për secilin student
-- [ ] paralajmërimi për studentët nën kufirin e prezencës (konstante, p.sh. 75%)
-- [ ] java me më shumë mungesa
+- [ ] leximi i numrit të studentëve (1–30) dhe, për secilin, i emrit dhe i ligjëratave ku ishte prezent (0–15) (vargje)
+- [ ] përqindja me funksionin `perqindjaPrezences`: ligjëratat × 100 / 15
+- [ ] tabela me gjendjen `OK` ose `Nen kufi` (nën 75%)
+- [ ] sa studentë janë nën kufi
 
----
+```text
+Sa studente ka grupi (1-30)? 3
+Studenti 1 - emri dhe ligjeratat (0-15): Arta 14
+Studenti 2 - emri dhe ligjeratat (0-15): Blerim 10
+Studenti 3 - emri dhe ligjeratat (0-15): Dafina 12
 
-## Si të filloni modulin tuaj
+Emri    Prezent Perqindja       Gjendja
+Arta    14      93%             OK
+Blerim  10      66%             Nen kufi
+Dafina  12      80%             OK
 
-- Në skedarin tuaj `.cpp`, funksioni `moduli...()` tani vetëm shfaq "Ky modul eshte ne zhvillim". Zëvendësojeni me menynë e modulit tuaj.
-- Mos e ndryshoni emrin e funksionit `moduli...()`, sepse e thërret `main.cpp`.
-- Pasi të bashkohet në `main`, moduli `src/kollokfiumet.cpp` mund të shërbejë si shembull i një moduli të plotë: vargje paralele `static`, një `enum` për opsionet e menysë dhe një funksion për secilin opsion.
+Nen kufi (75%): 1 nga 3 studente
+```

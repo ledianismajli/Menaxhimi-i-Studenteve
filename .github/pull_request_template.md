@@ -1,11 +1,9 @@
-## Çfarë ndryshon ky Pull Request?
-<!-- P.sh.: Shton modulin Studentët me regjistrimin, listën dhe kërkimin. -->
+## Çfarë ndryshon?
+<!-- P.sh.: Shton pjesën Studentët: tabela, kërkimi sipas ID-së dhe drejtimet. -->
 
 ## Si u testua?
-<!-- P.sh.: U kompilua me build.bat pa gabime; u provuan opsionet 1–5 të menysë. -->
+<!-- P.sh.: U kompilua pa gabime dhe u provua me 3 studentë. -->
 
-## Lista e kontrollit
-- [ ] Kodi kompilohet pa gabime (`build.bat`)
-- [ ] Kam ndryshuar vetëm skedarët e modulit tim (ose e kam shpjeguar më lart pse)
-- [ ] Commit-et kanë mesazhe të qarta: `[moduli] Përshkrimi`
+- [ ] Kodi kompilohet pa gabime
+- [ ] Kam ndryshuar vetëm funksionin tim në `main.cpp`
 - [ ] Kam zgjedhur rishikuesin te **Reviewers**
