@@ -38,7 +38,8 @@ enum OpsioniKollokfiumeve
     SHTO_STUDENT,       // 1
     SHFAQ_TABELEN,      // 2
     KERKO_STUDENT,      // 3
-    NDRYSHO_PIKET       // 4
+    NDRYSHO_PIKET,      // 4
+    STATISTIKAT         // 5
 };
 
 // ------------------------------------------------------------------
@@ -225,6 +226,70 @@ static void ndryshoPiket()
     cout << endl << "Piket u ruajten. Gjendja: " << gjendjaEStudentit(i) << endl;
 }
 
+// Kthen nje rresht me yje per grafikun e notave, p.sh. 3 -> "***".
+static string yjet(int sasia)
+{
+    return string(sasia, '*');
+}
+
+// 5. Statistikat e grupit: mesataret, sa kaluan, piket me te larta dhe notat.
+static void shfaqStatistikat()
+{
+    titulli("STATISTIKAT E GRUPIT");
+    if (numriStudenteve == 0)
+    {
+        cout << "Nuk ka ende studente." << endl;
+        return;
+    }
+
+    double shumaK1 = 0, shumaK2 = 0;
+    int dhaneK2 = 0, kaluanK1 = 0, kaluanK2 = 0;
+    int meIMiriK1 = 0, meIMiriK2 = -1;
+    int sipasNotes[11] = {0};    // sipasNotes[n] = sa studente kane noten n (0 = ne pritje)
+
+    for (int i = 0; i < numriStudenteve; i++)
+    {
+        shumaK1 += pikeK1[i];
+        if (pikeK1[i] >= PRAGU_KALIMIT)
+            kaluanK1++;
+        if (pikeK1[i] > pikeK1[meIMiriK1])
+            meIMiriK1 = i;
+
+        if (kaDheneK2(i))
+        {
+            dhaneK2++;
+            shumaK2 += pikeK2[i];
+            if (pikeK2[i] >= PRAGU_KALIMIT)
+                kaluanK2++;
+            if (meIMiriK2 == -1 || pikeK2[i] > pikeK2[meIMiriK2])
+                meIMiriK2 = i;
+        }
+        sipasNotes[notaEStudentit(i)]++;
+    }
+
+    cout << left;
+    cout << setw(28) << "Studente gjithsej:" << numriStudenteve << endl;
+    cout << setw(28) << "E kane dhene K2:" << dhaneK2 << endl << endl;
+
+    cout << setw(28) << "Mesatarja ne K1:" << shumaK1 / numriStudenteve << " / " << MAX_PIKE << endl;
+    cout << setw(28) << "E kaluan K1:" << kaluanK1 << " nga " << numriStudenteve << endl;
+    cout << setw(28) << "Me se shumti pike ne K1:"
+         << emrat[meIMiriK1] << " (" << pikeK1[meIMiriK1] << ")" << endl;
+    if (dhaneK2 > 0)
+    {
+        cout << setw(28) << "Mesatarja ne K2:" << shumaK2 / dhaneK2 << " / " << MAX_PIKE << endl;
+        cout << setw(28) << "E kaluan K2:" << kaluanK2 << " nga " << dhaneK2 << endl;
+        cout << setw(28) << "Me se shumti pike ne K2:"
+             << emrat[meIMiriK2] << " (" << pikeK2[meIMiriK2] << ")" << endl;
+    }
+
+    cout << endl << "Notat pas kollokfiumeve:" << endl;
+    for (int nota = 10; nota >= 6; nota--)
+        cout << "  Nota " << setw(9) << nota << "| " << yjet(sipasNotes[nota]) << " " << sipasNotes[nota] << endl;
+    cout << "  " << setw(14) << "Provim final" << "| " << yjet(sipasNotes[5]) << " " << sipasNotes[5] << endl;
+    cout << "  " << setw(14) << "Ne pritje" << "| " << yjet(sipasNotes[0]) << " " << sipasNotes[0] << endl;
+}
+
 // ------------------------------------------------------------------
 // Menyja e modulit (e thirr main.cpp)
 // ------------------------------------------------------------------
@@ -243,8 +308,9 @@ void moduliKollokfiumet()
         cout << "  2. Tabela e rezultateve" << endl;
         cout << "  3. Kerko studentin" << endl;
         cout << "  4. Ndrysho piket e studentit" << endl;
+        cout << "  5. Statistikat e grupit" << endl;
         cout << "  0. Kthehu ne menyne kryesore" << endl;
-        zgjedhja = lexoNumer("Zgjedhja juaj: ", 0, 4);
+        zgjedhja = lexoNumer("Zgjedhja juaj: ", 0, 5);
 
         switch (zgjedhja)
         {
@@ -252,6 +318,7 @@ void moduliKollokfiumet()
         case SHFAQ_TABELEN: shfaqTabelen(); break;
         case KERKO_STUDENT: kerkoStudent(); break;
         case NDRYSHO_PIKET: ndryshoPiket(); break;
+        case STATISTIKAT:   shfaqStatistikat(); break;
         }
         if (zgjedhja != KTHEHU)
             prit();
