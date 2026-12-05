@@ -17,42 +17,30 @@ Rrjedha e punës për secilin modul:
 - **Skedarët:** `src/kollokfiumet.h`, `src/kollokfiumet.cpp`
 - **Code review:** Ariton Dragaj
 
-Funksionalitetet:
-- [x] shtimi i studentit me pikët e K1 dhe K2 (K2 mund të mos jetë dhënë ende)
-- [x] tabela e rezultateve: K1, K2, totali dhe gjendja (kaloi me notë / provim final / në pritje)
-- [x] nota 5–10 sipas pikëve: 0–50 → 5, 51–60 → 6, 61–70 → 7, 71–80 → 8, 81–90 → 9, 91–100 → 10
-- [x] kërkimi i studentit sipas emrit dhe ndryshimi i pikëve
-- [x] statistikat e grupit: mesataret, sa kaluan, pikët më të larta, grafiku i notave me yje
-- [x] kalkulatori "Sa pikë më duhen në K2?" për secilën notë
-- [x] të dhëna shembull për provë të shpejtë
+Funksionalitetet (40 rreshta kod):
+- [x] leximi i numrit të studentëve (1–30) dhe, për secilin, i emrit dhe i pikëve në K1 e K2 (vargje)
+- [x] totali K1 + K2 dhe nota 5–10 me funksionin `notaKollokfiumit`: 0–50 → 5, 51–60 → 6, 61–70 → 7, 71–80 → 8, 81–90 → 9, 91–100 → 10
+- [x] tabela e rezultateve (cikli `for`)
+- [x] mesatarja e pikëve të grupit dhe sa studentë kaluan
 
-Menyja e modulit:
+Shembull:
 
 ```text
-  1. Shto studentin dhe piket
-  2. Tabela e rezultateve
-  3. Kerko studentin
-  4. Ndrysho piket e studentit
-  5. Statistikat e grupit
-  6. Sa pike me duhen ne K2?
-  7. Ngarko te dhena shembull
-  0. Kthehu ne menyne kryesore
+--- KOLLOKFIUMET ---
+Sa studente ka grupi (1-30)? 3
+Studenti 1 - emri, K1 dhe K2 (0-50), p.sh. Arta 40 45: Arta 46.5 48
+Studenti 2 - emri, K1 dhe K2 (0-50), p.sh. Arta 40 45: Blerim 31 35.5
+Studenti 3 - emri, K1 dhe K2 (0-50), p.sh. Arta 40 45: Dafina 22 20
+
+Emri    K1      K2      Totali  Nota
+Arta    46.5    48      94.5    10
+Blerim  31      35.5    66.5    7
+Dafina  22      20      42      5
+
+Mesatarja: 67.6667 pike. Kaluan 2 nga 3 studente.
 ```
 
-Shembull i tabelës (opsioni 7, pastaj 2):
-
-```text
-Nr  Emri dhe mbiemri            K1     K2  Totali   Gjendja
-----------------------------------------------------------------------
-1   Arta Krasniqi             46.5   48.0    94.5   Kaloi - nota 10
-2   Blerim Gashi              31.0   35.5    66.5   Kaloi - nota 7
-3   Dafina Berisha            22.0   30.0    52.0   Provim final
-4   Egzon Hoxha               40.0   36.0    76.0   Kaloi - nota 8
-5   Fjolla Morina             27.5      -       -   Ne pritje te K2
-6   Gent Shala                38.0   19.0    57.0   Provim final
-```
-
-Rregullat që përdor programi: secili kollokfium ka 50 pikë; kollokfiumi kalohet me të paktën 25 pikë; nota del nga shuma K1 + K2 (0–100). Kush nuk e kalon njërin kollokfium, ose ka 50 pikë e më pak, shkon në provimin final.
+Secili kollokfium ka 50 pikë, kështu që K1 + K2 = 100 pikë. Studenti kalon kur nota është 6 ose më e lartë.
 
 ## 2. Studentët — Ariton Dragaj
 
@@ -102,4 +90,4 @@ Funksionalitetet:
 
 - Në skedarin tuaj `.cpp`, funksioni `moduli...()` tani vetëm shfaq "Ky modul eshte ne zhvillim". Zëvendësojeni me menynë e modulit tuaj.
 - Mos e ndryshoni emrin e funksionit `moduli...()`, sepse e thërret `main.cpp`.
-- Pasi të bashkohet në `main`, moduli `src/kollokfiumet.cpp` mund të shërbejë si shembull i një moduli të plotë: vargje paralele `static`, një `enum` për opsionet e menysë dhe një funksion për secilin opsion.
+- Pasi të bashkohet në `main`, moduli `src/kollokfiumet.cpp` (40 rreshta) mund të shërbejë si shembull: vargje, dy cikle `for`, `if` dhe një funksion ndihmës.

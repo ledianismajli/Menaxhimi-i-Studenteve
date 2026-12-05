@@ -14,7 +14,7 @@ Programi ka një meny kryesore dhe katër module. Secilin modul e zhvillon një 
 |---|---|
 | **Studentët** | regjistron studentët e grupit, i shfaq në listë, i kërkon sipas ID-së, i fshin dhe i rendit sipas mbiemrit |
 | **Lëndët** | ruan lëndët me kreditet ECTS, semestrin dhe profesorin; llogarit totalin e ECTS-ve |
-| **Kollokfiumet** | ruan pikët e kollokfiumit të parë (K1) dhe të dytë (K2), llogarit notën, tregon kush kaloi dhe kush shkon në provimin final, shfaq statistikat e grupit dhe llogarit sa pikë duhen në K2 për secilën notë |
+| **Kollokfiumet** | lexon pikët e kollokfiumit të parë (K1) dhe të dytë (K2) për studentët e grupit, llogarit totalin dhe notën (5–10), mesataren e grupit dhe sa studentë kaluan |
 | **Prezenca** | shënon prezencën javore në ligjërata, llogarit përqindjen e secilit student dhe paralajmëron kur ajo bie nën kufi |
 
 ## Ekipi dhe ndarja e punës
@@ -90,7 +90,7 @@ Hapat e plotë, me komanda, janë te [docs/udhezues-git.md](docs/udhezues-git.md
 - Skedarët `.exe`, `.o` dhe folderët e Visual Studio-s nuk shtohen në repository (i injoron `.gitignore`).
 
 ### Rregullat e kodit
-- Kodi mbahet i thjeshtë, me njohuritë e semestrit të parë: variabla, `if`/`switch`, cikle, vargje statike, funksione, parametra me referencë, `enum` dhe skedarë `.h`/`.cpp`.
-- Vargjet globale dhe funksionet ndihmëse të një moduli deklarohen `static`, që emrat e tyre të mos përplasen me ato të moduleve të tjera.
+- Kodi mbahet i thjeshtë, sipas lëndës **Bazat e Programimit**: `cin`/`cout`, `if`/`else`, `switch`, ciklet, vargjet dhe funksionet. Një modul ka rreth 30–40 rreshta.
+- Secili modul ka funksionin `moduli...()`, që e thërret `main.cpp`. Funksionet e tjera të modulit kanë emra që nuk përsëriten në module të tjera (p.sh. `notaKollokfiumit`), sepse të gjitha modulet kompilohen bashkë.
 - Tekstet dhe komentet në kod shkruhen pa ë dhe ç (`e`, `c`), që programi të shfaqet njësoj në çdo kompjuter.
-- Për leximin nga tastiera përdoren funksionet e `ndihmes.h`: `lexoNumer`, `lexoDhjetor`, `lexoTekst`.
+- Për leximin nga tastiera mjafton `cin >>`. Funksionet e `ndihmes.h` (`lexoNumer`, `titulli`, `prit`…) mund të përdoren, por nuk janë të detyrueshme.
