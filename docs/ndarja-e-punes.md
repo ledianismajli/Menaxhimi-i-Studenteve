@@ -10,10 +10,10 @@ Secili student e shkruan pjesën e vet si një funksion në `main.cpp`, rreth 30
 
 Funksioni `kollokfiumet()` · branch-i `feature/kollokfiumet` · code review: Ariton Dragaj
 
-- [ ] leximi i numrit të studentëve (1–30) dhe, për secilin, i emrit dhe i pikëve në K1 e K2 (vargje)
-- [ ] totali K1 + K2 dhe nota me funksionin `notaKollokfiumit`: 0–50 → 5, 51–60 → 6, 61–70 → 7, 71–80 → 8, 81–90 → 9, 91–100 → 10
-- [ ] tabela e rezultateve
-- [ ] mesatarja e grupit dhe sa studentë kaluan (nota 6 ose më e lartë)
+- [x] leximi i numrit të studentëve (1–30) dhe, për secilin, i emrit dhe i pikëve në K1 e K2 (vargje)
+- [x] totali K1 + K2 dhe nota me funksionin `notaKollokfiumit`: 0–50 → 5, 51–60 → 6, 61–70 → 7, 71–80 → 8, 81–90 → 9, 91–100 → 10
+- [x] tabela e rezultateve
+- [x] mesatarja e grupit dhe sa studentë kaluan (nota 6 ose më e lartë)
 
 ```text
 Sa studente ka grupi (1-30)? 3
