@@ -39,7 +39,8 @@ enum OpsioniKollokfiumeve
     SHFAQ_TABELEN,      // 2
     KERKO_STUDENT,      // 3
     NDRYSHO_PIKET,      // 4
-    STATISTIKAT         // 5
+    STATISTIKAT,        // 5
+    PIKET_PER_K2        // 6
 };
 
 // ------------------------------------------------------------------
@@ -290,6 +291,37 @@ static void shfaqStatistikat()
     cout << "  " << setw(14) << "Ne pritje" << "| " << yjet(sipasNotes[0]) << " " << sipasNotes[0] << endl;
 }
 
+// 6. Sipas pikeve te K1, tregon sa pike duhen ne K2 per secilen note.
+static void piketPerK2()
+{
+    titulli("SA PIKE ME DUHEN NE K2?");
+    double k1 = lexoDhjetor("Piket tuaja ne K1 (0 - 50): ", 0, MAX_PIKE);
+    cout << endl;
+    if (k1 < PRAGU_KALIMIT)
+    {
+        cout << "Me " << k1 << " pike, K1 nuk eshte kaluar (duhen te pakten "
+             << PRAGU_KALIMIT << " pike)." << endl;
+        cout << "Kjo do te thote se do te shkoni ne provimin final." << endl;
+        return;
+    }
+
+    cout << left << setw(12) << "Per noten" << "Ju duhen ne K2 te pakten" << endl;
+    vijeNdarese();
+    for (int nota = 6; nota <= 10; nota++)
+    {
+        int totaliMinimal = 51 + (nota - 6) * 10;     // 51, 61, 71, 81, 91
+        double nevojiten = totaliMinimal - k1;
+        if (nevojiten < PRAGU_KALIMIT)
+            nevojiten = PRAGU_KALIMIT;                 // K2 duhet kaluar gjithsesi
+
+        cout << setw(12) << nota;
+        if (nevojiten > MAX_PIKE)
+            cout << "nuk arrihet (duhen " << nevojiten << " nga " << MAX_PIKE << " pike)" << endl;
+        else
+            cout << nevojiten << " pike" << endl;
+    }
+}
+
 // ------------------------------------------------------------------
 // Menyja e modulit (e thirr main.cpp)
 // ------------------------------------------------------------------
@@ -309,8 +341,9 @@ void moduliKollokfiumet()
         cout << "  3. Kerko studentin" << endl;
         cout << "  4. Ndrysho piket e studentit" << endl;
         cout << "  5. Statistikat e grupit" << endl;
+        cout << "  6. Sa pike me duhen ne K2?" << endl;
         cout << "  0. Kthehu ne menyne kryesore" << endl;
-        zgjedhja = lexoNumer("Zgjedhja juaj: ", 0, 5);
+        zgjedhja = lexoNumer("Zgjedhja juaj: ", 0, 6);
 
         switch (zgjedhja)
         {
@@ -319,6 +352,7 @@ void moduliKollokfiumet()
         case KERKO_STUDENT: kerkoStudent(); break;
         case NDRYSHO_PIKET: ndryshoPiket(); break;
         case STATISTIKAT:   shfaqStatistikat(); break;
+        case PIKET_PER_K2:  piketPerK2(); break;
         }
         if (zgjedhja != KTHEHU)
             prit();
