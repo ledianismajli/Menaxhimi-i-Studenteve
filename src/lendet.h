@@ -4,7 +4,7 @@
 #ifndef LENDET_H
 #define LENDET_H
 
-// Hap menyne e modulit Lendet (e thirr main.cpp).
+// Nis modulin Lendet (e thirr main.cpp).
 void moduliLendet();
 
 #endif

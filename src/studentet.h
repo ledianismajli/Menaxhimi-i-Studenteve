@@ -4,7 +4,7 @@
 #ifndef STUDENTET_H
 #define STUDENTET_H
 
-// Hap menyne e modulit Studentet (e thirr main.cpp).
+// Nis modulin Studentet (e thirr main.cpp).
 void moduliStudentet();
 
 #endif

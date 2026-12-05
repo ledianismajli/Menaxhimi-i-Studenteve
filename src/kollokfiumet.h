@@ -4,7 +4,7 @@
 #ifndef KOLLOKFIUMET_H
 #define KOLLOKFIUMET_H
 
-// Hap menyne e modulit Kollokfiumet (e thirr main.cpp).
+// Nis modulin Kollokfiumet (e thirr main.cpp).
 void moduliKollokfiumet();
 
 #endif

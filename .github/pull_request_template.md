@@ -2,7 +2,7 @@
 <!-- P.sh.: Shton modulin Studentët me regjistrimin, listën dhe kërkimin. -->
 
 ## Si u testua?
-<!-- P.sh.: U kompilua me build.bat pa gabime; u provuan opsionet 1–5 të menysë. -->
+<!-- P.sh.: U kompilua me build.bat pa gabime; u provua me 3 studentë dhe me një numër të gabuar. -->
 
 ## Lista e kontrollit
 - [ ] Kodi kompilohet pa gabime (`build.bat`)

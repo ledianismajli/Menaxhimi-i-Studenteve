@@ -36,7 +36,7 @@ git commit -m "[studentet] Shto regjistrimin e studentit"
 git push                                    # dërgojeni në GitHub
 ```
 
-Bëni commit pas çdo pjese që funksionon (p.sh. një opsion i menysë), jo të gjithë modulin në një commit.
+Bëni commit pas çdo pjese që funksionon (p.sh. një pikë e listës së detyrave), jo të gjithë modulin në një commit.
 
 ## 3. Marrja e ndryshimeve nga `main`
 
@@ -59,7 +59,7 @@ git push
 
 1. Në GitHub: **Pull requests → New pull request**.
 2. Zgjidhni *base:* `main` ← *compare:* branch-i juaj.
-3. Shkruani titullin, p.sh. `Moduli Studentët: regjistrimi, lista, kërkimi dhe fshirja`.
+3. Shkruani titullin, p.sh. `Moduli Studentët: tabela, kërkimi sipas ID-së dhe numërimi sipas drejtimit`.
 4. Plotësoni përshkrimin (shablloni shfaqet vetë).
 5. Djathtas, te **Reviewers**, zgjidhni rishikuesin tuaj → **Create pull request**.
 
@@ -73,7 +73,7 @@ git push
    - **Comment** – vetëm pyetje ose sugjerime.
 4. Autori i bën korrigjimet në të njëjtin branch (commit + push) dhe PR-ja përditësohet vetë.
 
-Çka kontrollon rishikuesi: a kompilohet kodi? a punon secili opsion i menysë? a janë emrat e variablave të qartë? a ka komente aty ku duhen?
+Çka kontrollon rishikuesi: a kompilohet kodi? a punon secila pikë e detyrës? a janë emrat e variablave të qartë? a ka komente aty ku duhen?
 
 ## 6. Merge
 
