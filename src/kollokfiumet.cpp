@@ -36,7 +36,9 @@ enum OpsioniKollokfiumeve
 {
     KTHEHU = 0,
     SHTO_STUDENT,       // 1
-    SHFAQ_TABELEN       // 2
+    SHFAQ_TABELEN,      // 2
+    KERKO_STUDENT,      // 3
+    NDRYSHO_PIKET       // 4
 };
 
 // ------------------------------------------------------------------
@@ -90,6 +92,17 @@ static string gjendjaEStudentit(int i)
     if (nota == 5)
         return "Provim final";
     return "Kaloi - nota " + to_string(nota);
+}
+
+// Kthen tekstin me shkronja te vogla, qe kerkimi te mos varet nga to.
+static string meShkronjaTeVogla(string teksti)
+{
+    for (int i = 0; i < (int)teksti.length(); i++)
+    {
+        if (teksti[i] >= 'A' && teksti[i] <= 'Z')
+            teksti[i] = teksti[i] - 'A' + 'a';
+    }
+    return teksti;
 }
 
 // Pyet nese K2 eshte dhene; nese po, lexon piket, perndryshe kthen PA_PIKE.
@@ -160,6 +173,58 @@ static void shfaqTabelen()
     shfaqListen();
 }
 
+// 3. Kerkon studentet qe e kane tekstin e dhene ne emer.
+static void kerkoStudent()
+{
+    titulli("KERKO STUDENTIN");
+    if (numriStudenteve == 0)
+    {
+        cout << "Nuk ka ende studente." << endl;
+        return;
+    }
+    string kerkimi = lexoTekst("Emri (ose nje pjese e tij): ");
+    string kerkimiVogel = meShkronjaTeVogla(kerkimi);
+    int gjetur = 0;
+    for (int i = 0; i < numriStudenteve; i++)
+    {
+        if (meShkronjaTeVogla(emrat[i]).find(kerkimiVogel) != string::npos)
+        {
+            if (gjetur == 0)
+            {
+                cout << endl;
+                shfaqKokenETabeles();
+            }
+            shfaqRreshtin(i);
+            gjetur++;
+        }
+    }
+    if (gjetur == 0)
+        cout << "Nuk u gjet asnje student me \"" << kerkimi << "\"." << endl;
+    else
+        cout << endl << "Rezultate te gjetura: " << gjetur << endl;
+}
+
+// 4. Ndryshon piket e nje studenti (p.sh. kur del K2 ose pas nje korrigjimi).
+static void ndryshoPiket()
+{
+    titulli("NDRYSHO PIKET");
+    if (numriStudenteve == 0)
+    {
+        cout << "Nuk ka ende studente." << endl;
+        return;
+    }
+    shfaqListen();
+    cout << endl;
+    int nr = lexoNumer("Numri i studentit (0 = anulo): ", 0, numriStudenteve);
+    if (nr == 0)
+        return;
+    int i = nr - 1;
+    cout << "Studenti: " << emrat[i] << endl;
+    pikeK1[i] = lexoDhjetor("Piket ne K1 (0 - 50): ", 0, MAX_PIKE);
+    pikeK2[i] = lexoPiketEK2();
+    cout << endl << "Piket u ruajten. Gjendja: " << gjendjaEStudentit(i) << endl;
+}
+
 // ------------------------------------------------------------------
 // Menyja e modulit (e thirr main.cpp)
 // ------------------------------------------------------------------
@@ -176,13 +241,17 @@ void moduliKollokfiumet()
         titulli("KOLLOKFIUMET");
         cout << "  1. Shto studentin dhe piket" << endl;
         cout << "  2. Tabela e rezultateve" << endl;
+        cout << "  3. Kerko studentin" << endl;
+        cout << "  4. Ndrysho piket e studentit" << endl;
         cout << "  0. Kthehu ne menyne kryesore" << endl;
-        zgjedhja = lexoNumer("Zgjedhja juaj: ", 0, 2);
+        zgjedhja = lexoNumer("Zgjedhja juaj: ", 0, 4);
 
         switch (zgjedhja)
         {
         case SHTO_STUDENT:  shtoStudent();  break;
         case SHFAQ_TABELEN: shfaqTabelen(); break;
+        case KERKO_STUDENT: kerkoStudent(); break;
+        case NDRYSHO_PIKET: ndryshoPiket(); break;
         }
         if (zgjedhja != KTHEHU)
             prit();
