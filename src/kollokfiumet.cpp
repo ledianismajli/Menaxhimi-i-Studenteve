@@ -40,7 +40,8 @@ enum OpsioniKollokfiumeve
     KERKO_STUDENT,      // 3
     NDRYSHO_PIKET,      // 4
     STATISTIKAT,        // 5
-    PIKET_PER_K2        // 6
+    PIKET_PER_K2,       // 6
+    TE_DHENA_SHEMBULL   // 7
 };
 
 // ------------------------------------------------------------------
@@ -169,7 +170,7 @@ static void shfaqTabelen()
     titulli("REZULTATET E KOLLOKFIUMEVE");
     if (numriStudenteve == 0)
     {
-        cout << "Nuk ka ende studente. Shtoni me opsionin 1." << endl;
+        cout << "Nuk ka ende studente. Shtoni me opsionin 1 ose 7." << endl;
         return;
     }
     shfaqListen();
@@ -322,6 +323,28 @@ static void piketPerK2()
     }
 }
 
+// 7. Shton disa studente shembull, qe moduli te provohet shpejt.
+static void ngarkoTeDhenaShembull()
+{
+    titulli("TE DHENA SHEMBULL");
+    const int SASIA = 6;
+    string emratShembull[SASIA] = { "Arta Krasniqi", "Blerim Gashi", "Dafina Berisha",
+                                    "Egzon Hoxha", "Fjolla Morina", "Gent Shala" };
+    double k1Shembull[SASIA] = { 46.5, 31, 22, 40, 27.5, 38 };
+    double k2Shembull[SASIA] = { 48, 35.5, 30, 36, PA_PIKE, 19 };
+
+    int shtuar = 0;
+    for (int j = 0; j < SASIA && numriStudenteve < MAX_STUDENTE; j++)
+    {
+        emrat[numriStudenteve] = emratShembull[j];
+        pikeK1[numriStudenteve] = k1Shembull[j];
+        pikeK2[numriStudenteve] = k2Shembull[j];
+        numriStudenteve++;
+        shtuar++;
+    }
+    cout << "U shtuan " << shtuar << " studente shembull. Shikojini me opsionin 2." << endl;
+}
+
 // ------------------------------------------------------------------
 // Menyja e modulit (e thirr main.cpp)
 // ------------------------------------------------------------------
@@ -342,8 +365,9 @@ void moduliKollokfiumet()
         cout << "  4. Ndrysho piket e studentit" << endl;
         cout << "  5. Statistikat e grupit" << endl;
         cout << "  6. Sa pike me duhen ne K2?" << endl;
+        cout << "  7. Ngarko te dhena shembull" << endl;
         cout << "  0. Kthehu ne menyne kryesore" << endl;
-        zgjedhja = lexoNumer("Zgjedhja juaj: ", 0, 6);
+        zgjedhja = lexoNumer("Zgjedhja juaj: ", 0, 7);
 
         switch (zgjedhja)
         {
@@ -353,6 +377,7 @@ void moduliKollokfiumet()
         case NDRYSHO_PIKET: ndryshoPiket(); break;
         case STATISTIKAT:   shfaqStatistikat(); break;
         case PIKET_PER_K2:  piketPerK2(); break;
+        case TE_DHENA_SHEMBULL: ngarkoTeDhenaShembull(); break;
         }
         if (zgjedhja != KTHEHU)
             prit();
