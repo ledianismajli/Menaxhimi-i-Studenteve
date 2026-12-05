@@ -20,9 +20,15 @@ using namespace std;
 
 // ------------------------------------------------------------------
 // Konstantet
+//
+// Rregullat (ndryshohen lehte ketu):
+//   - secili kollokfium ka 50 pike, keshtu qe K1 + K2 = 100 pike;
+//   - kollokfiumi kalohet me te pakten 25 pike (50%);
+//   - nota: 0-50 -> 5, 51-60 -> 6, 61-70 -> 7, 71-80 -> 8, 81-90 -> 9, 91-100 -> 10.
 // ------------------------------------------------------------------
 const int MAX_STUDENTE = 50;     // sa studente mund te ruhen
 const int MAX_PIKE = 50;         // piket maksimale ne nje kollokfium
+const int PRAGU_KALIMIT = 25;    // piket minimale per te kaluar nje kollokfium
 const double PA_PIKE = -1;       // vlera per K2 qe nuk eshte dhene ende
 
 // Opsionet e menyse se modulit
@@ -45,10 +51,45 @@ static int numriStudenteve = 0;
 // Funksionet ndihmese
 // ------------------------------------------------------------------
 
+// Kthen noten (5 - 10) per piket totale (0 - 100).
+static int notaSipasPikeve(double totali)
+{
+    if (totali >= 91) return 10;
+    if (totali >= 81) return 9;
+    if (totali >= 71) return 8;
+    if (totali >= 61) return 7;
+    if (totali >= 51) return 6;
+    return 5;
+}
+
 // Kthen true nese studenti me indeksin i e ka dhene K2.
 static bool kaDheneK2(int i)
 {
     return pikeK2[i] >= 0;
+}
+
+// Nota e studentit me indeksin i:
+//   0      -> K2 nuk eshte dhene ende;
+//   5      -> nuk e kaloi njerin kollokfium ose ka 50 pike e me pak: provim final;
+//   6 - 10 -> kaloi me kollokfiume.
+static int notaEStudentit(int i)
+{
+    if (!kaDheneK2(i))
+        return 0;
+    if (pikeK1[i] < PRAGU_KALIMIT || pikeK2[i] < PRAGU_KALIMIT)
+        return 5;
+    return notaSipasPikeve(pikeK1[i] + pikeK2[i]);
+}
+
+// Pershkrimi i gjendjes se studentit per tabelen.
+static string gjendjaEStudentit(int i)
+{
+    int nota = notaEStudentit(i);
+    if (nota == 0)
+        return "Ne pritje te K2";
+    if (nota == 5)
+        return "Provim final";
+    return "Kaloi - nota " + to_string(nota);
 }
 
 // Pyet nese K2 eshte dhene; nese po, lexon piket, perndryshe kthen PA_PIKE.
@@ -63,7 +104,8 @@ static double lexoPiketEK2()
 static void shfaqKokenETabeles()
 {
     cout << left << setw(4) << "Nr" << setw(24) << "Emri dhe mbiemri"
-         << right << setw(6) << "K1" << setw(7) << "K2" << setw(8) << "Totali" << endl;
+         << right << setw(6) << "K1" << setw(7) << "K2" << setw(8) << "Totali"
+         << "   " << "Gjendja" << endl;
     vijeNdarese();
 }
 
@@ -75,7 +117,7 @@ static void shfaqRreshtin(int i)
         cout << setw(7) << pikeK2[i] << setw(8) << pikeK1[i] + pikeK2[i];
     else
         cout << setw(7) << "-" << setw(8) << "-";
-    cout << endl;
+    cout << "   " << gjendjaEStudentit(i) << endl;
 }
 
 static void shfaqListen()
@@ -103,7 +145,7 @@ static void shtoStudent()
     pikeK1[i] = lexoDhjetor("Piket ne K1 (0 - 50): ", 0, MAX_PIKE);
     pikeK2[i] = lexoPiketEK2();
     numriStudenteve++;
-    cout << endl << "Studenti u shtua." << endl;
+    cout << endl << "Studenti u shtua. Gjendja: " << gjendjaEStudentit(i) << endl;
 }
 
 // 2. Shfaq rezultatet e te gjithe studenteve.
