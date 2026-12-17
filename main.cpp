@@ -16,6 +16,11 @@ void studentet()
         cout << "Numer i gabuar!" << endl;
         return;
     }
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Studenti " << i + 1 << " - emri, mbiemri, ID dhe viti (1-4): ";
+        cin >> emri[i] >> mbiemri[i] >> id[i] >> viti[i];
+    }
 }
 
 // Lendet - Lina Ahmeti
