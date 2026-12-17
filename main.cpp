@@ -5,7 +5,17 @@ using namespace std;
 // Studentet - Ariton Dragaj
 void studentet()
 {
-    cout << "Pjesa Studentet eshte ne zhvillim." << endl;
+    const int MAX = 30;
+    string emri[MAX], mbiemri[MAX], id[MAX];
+    int viti[MAX], n, aktiv = 0;
+
+    cout << "Sa studente deshiron te regjistrosh (1-" << MAX << ")? ";
+    cin >> n;
+    if (n < 1 || n > MAX)
+    {
+        cout << "Numer i gabuar!" << endl;
+        return;
+    }
 }
 
 // Lendet - Lina Ahmeti
