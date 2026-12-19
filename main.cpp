@@ -4,9 +4,10 @@
 using namespace std;
 
 // Studentet - Ariton Dragaj
+// Menaxhimi i studenteve - kontrolli i numrit maksimal dhe listimi
 void studentet()
 {
-    const int MAX = 30;
+    const int MAX = 50;
     string emri[MAX], mbiemri[MAX], id[MAX];
     int viti[MAX], n, aktiv = 0;
 
