@@ -3,7 +3,7 @@
 Program i thjeshtë në C++ për studentët, lëndët, kollokfiumet dhe prezencën, i bërë në ekip me Git dhe GitHub.
 
 > Projekti 4 – Veglat Bazë Softuerike · Prof. Ass. Dr. Besmir Sejdiu
-> FIEK, Universiteti i Prishtinës "Hasan Prishtina"
+> FIEK, Universiteti i Prishtinës
 
 ## Përshkrimi
 
