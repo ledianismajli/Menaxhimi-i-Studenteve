@@ -26,7 +26,7 @@ void studentet()
 // Lendet - Lina Ahmeti
 void lendet()
 {
-    cout << "Pjesa Lendet eshte ne zhvillim." << endl;
+    cout << "Pjesa Lendet eshte ne zhvillim te kodit ." << endl;
 }
 
 // Kollokfiumet - Ledian Ismajli
