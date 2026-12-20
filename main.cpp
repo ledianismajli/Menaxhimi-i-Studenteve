@@ -1,27 +1,89 @@
 #include <iostream>
 #include <string>
+#include <iomanip>
 using namespace std;
 
 // Studentet - Ariton Dragaj
+// Menaxhimi i studenteve - kontrolli i numrit maksimal dhe listimi
 void studentet()
 {
-    cout << "Pjesa Studentet eshte ne zhvillim." << endl;
+    const int MAX = 50;
+    string emri[MAX], mbiemri[MAX], id[MAX];
+    int viti[MAX], n, aktiv = 0;
+
+    cout << "Sa studente deshiron te regjistrosh (1-" << MAX << ")? ";
+    cin >> n;
+    if (n < 1 || n > MAX)
+    {
+        cout << "Numer i gabuar!" << endl;
+        return;
+    }
+    for (int i = 0; i < n; i++)
+    {
+        cout << "Studenti " << i + 1 << " - emri, mbiemri, ID dhe viti (1-4): ";
+        cin >> emri[i] >> mbiemri[i] >> id[i] >> viti[i];
+    }
 }
 
 // Lendet - Lina Ahmeti
+int totaliECTS(int ects [],int n)
+{
+    int total = 0;
+    for (int i=0; i < n; i++)
+    {
+        total += ects [i];
+    }
+    return total;
+}
+
 void lendet()
 {
-    cout << "Pjesa Lendet eshte ne zhvillim." << endl;
+    int n;
+    cout << "Sa lende ka semestri (1-10)?";
+    cin >> n;
+
+    while (n < 1 || n > 10)
+    {
+        cout << "Ju lutemi jepeni nje numer nga 1 deri ne 10: ";
+        cin >> n;
+    }
+    
+    string emrat [10];
+    int ects [10];
+    for (int i=0;i < n; i++)
+    {
+        cout << "Lenda"<< i + 1 << "-emri dhe ECTS: ";
+        cin >> emrat [i] >> ects [i];
+    } 
+   cout << "\nNr\tECTS\tLenda" << endl;
+for (int i = 0; i < n; i++)
+{
+cout << i + 1 << "\t" << ects[i] << "\t" << emrat[i] << endl;
 }
+ int total = totaliECTS(ects, n);
+    cout << "\nTotali: " << total << " ECTS" <<endl;
+
+    int maxIndex = 0;
+    for (int i = 1; i < n; i++)
+    {
+        if (ects[i] > ects[maxIndex])
+        {
+            maxIndex = i;
+        }
+    }
+    cout << "Me shume ECTS ka: " << emrat[maxIndex] << " (" << ects[maxIndex] << ")" << endl;
+
+}
+
 
 // Kollokfiumet - Ledian Ismajli
 int notaKollokfiumit(double piket)
 {
-    if (piket >= 91) return 10;
-    if (piket >= 81) return 9;
-    if (piket >= 71) return 8;
-    if (piket >= 61) return 7;
-    if (piket >= 51) return 6;
+    if (piket >= 90) return 10;
+    if (piket >= 80) return 9;
+    if (piket >= 70) return 8;
+    if (piket >= 60) return 7;
+    if (piket >= 50) return 6;
     return 5;
 }
 
