@@ -23,6 +23,20 @@ void studentet()
         cout << "Studenti " << i + 1 << " - emri, mbiemri, ID dhe viti (1-4): ";
         cin >> emri[i] >> mbiemri[i] >> id[i] >> viti[i];
     }
+    cout << "\nNr\tEmri\t\tMbiemri\t\tID\t\tViti" << endl;
+    for (int i = 0; i < n; i++)
+    {
+        if (viti[i] >= 1 && viti[i] <= 4)
+            aktiv++;
+
+        cout << i + 1 << "\t"
+            << emri[i] << "\t\t"
+            << mbiemri[i] << "\t\t"
+            << id[i] << "\t\t"
+            << viti[i] << endl;
+    }
+
+    cout << "\nGjithsej studente te regjistruar: " << aktiv << " nga " << n << endl;
 }
 
 // Lendet - Lina Ahmeti
