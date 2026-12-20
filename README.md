@@ -9,10 +9,14 @@ Program i thjeshtë në C++ për studentët, lëndët, kollokfiumet dhe prezenc�
 
 I gjithë programi është në një skedar, `main.cpp`. Menyja ka katër pjesë dhe secilën e shkruan një student, si një funksion:
 
-1. **Studentët** – ID, emri dhe drejtimi i studentëve, kërkimi sipas ID-së dhe sa studentë ka secili drejtim.
+1. **Studentët** – regjistrimi i deri në 50 studentëve: emri, mbiemri, ID dhe viti.
 2. **Lëndët** – lëndët me kreditet ECTS, totali i ECTS-ve dhe lënda me më shumë ECTS.
 3. **Kollokfiumet** – pikët në K1 dhe K2, nota 5–10, mesatarja e grupit dhe sa studentë kaluan.
 4. **Prezenca** – në sa ligjërata ishte secili student, përqindja dhe kush është nën 75%.
+
+## Bllok-diagrami (Projekti 5)
+
+Bllok-diagrami i gjithë kodit është te [docs/Grupi2.drawio](docs/Grupi2.drawio). Hapeni me [app.diagrams.net](https://app.diagrams.net) (File → Open from → Device). Faqja "Diagramet e secilit" ka pjesën e secilit student, ndërsa "Diagrami i përbashkët" ka menynë `main()` të lidhur me të katër funksionet dhe shpjegimet.
 
 ## Ekipi
 
