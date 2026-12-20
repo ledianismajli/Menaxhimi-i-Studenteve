@@ -79,11 +79,11 @@ cout << i + 1 << "\t" << ects[i] << "\t" << emrat[i] << endl;
 // Kollokfiumet - Ledian Ismajli
 int notaKollokfiumit(double piket)
 {
-    if (piket >= 91) return 10;
-    if (piket >= 81) return 9;
-    if (piket >= 71) return 8;
-    if (piket >= 61) return 7;
-    if (piket >= 51) return 6;
+    if (piket >= 90) return 10;
+    if (piket >= 80) return 9;
+    if (piket >= 70) return 8;
+    if (piket >= 60) return 7;
+    if (piket >= 50) return 6;
     return 5;
 }
 
